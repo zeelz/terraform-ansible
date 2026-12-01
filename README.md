@@ -66,10 +66,13 @@ Disable destroy job with `if: false` to run provision job and vice versa.
 - build image and push to docker hub
 - helm deploy container app (eks cluster provisoned by another repo - aws-eks-infra)
 
-GITLAB-CI
+## GITLAB-CI
 
 remote: origin
 branch: dev
+
+main pipeline file: .gitlab-ci.yml
+local imports: `.gitlab/ci/`
 
 - provision ec2 with terraform
 - build image and push to docker hub
@@ -79,11 +82,15 @@ branch: dev
 - build image and push to docker hub
 - helm deploy container app (eks cluster provisoned by another repo - aws-eks-infra)
 
-DOCKER COMPOSE
+### DOCKER COMPOSE
 ...
 
-APP RUNNER
+### APP RUNNER
 ...
 
-HELM
-...
+### HELM
+
+`eks-helm-deploy.yml`
+Deploys express app to a provisioned EKS cluster
+Express app image repo: 
+Helm assets: `/helm/express-containerized/`

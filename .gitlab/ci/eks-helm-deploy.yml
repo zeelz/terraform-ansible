@@ -12,7 +12,7 @@ helm-deploy:
   image:
     name: alpine/helm:4.2.2
     entrypoint: [""]
-  extends: [._aws_configure] 
+  extends: [.aws_configure] 
   # dependencies: [docker-build-push]
   script:
     # install aws cli
