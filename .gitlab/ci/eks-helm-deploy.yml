@@ -1,20 +1,21 @@
 helm-deploy:
   stage: helm-deploy
   variables:
-    CLUSTER_NAME: "eks-cluster-09"
+    CLUSTER_NAME: "eks-cluster-10"
     HELM_RELEASE: "express-containerized"
     HELM_CHART: "./helm/express-containerized"
     HELM_VALUES: "./helm/express-containerized/values.yaml"
     IMAGE_REPO: "zeelz/express-gitlab"
-    DB_HOST: "2.tcp.eu.ngrok.io"
-    DB_PORT: "17473"
+    DB_HOST: "tcp://2.tcp.eu.ngrok.io"
+    DB_PORT: "18129"
 
   image:
     name: alpine/helm:4.2.2
     entrypoint: [""]
   extends: [.aws_configure] 
-  dependencies: [docker-build-push]
+  # dependencies: [docker-build-push]
   script:
+    # install aws cli
     - apk add --no-cache aws-cli
     # Update Kubeconfig
     - aws eks update-kubeconfig --name $CLUSTER_NAME
