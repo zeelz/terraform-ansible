@@ -62,7 +62,7 @@ include:
   # - local: .gitlab/ci/terraform-apply.yml
 
   ##  Docker build, push & scan 
-  # - local: .gitlab/ci/docker-build-push.yml
+  - local: .gitlab/ci/docker-build-push.yml
   # - local: .gitlab/ci/scout-cves.yml # failing job, troubleshoot
 
   # - local: .gitlab/ci/deploy-to-ec2.yml
