@@ -28,7 +28,7 @@ helm-deploy:
       --set env.dbHost="${DB_HOST}"
       --set env.dbPort="${DB_PORT}"
 
-    # Slack notification, app deployed
+    # Slack notification, App deployed
     - |
       curl -X POST \
         --header "Content-Type: application/json" \
