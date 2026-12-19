@@ -6,5 +6,5 @@ deploy-to-ec2:
     # - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH # explain: 
     - when: never # working but disabled for now, though not elegant, use ansible
   script:
-    - chmod +x gitlab-ssh-install-deploy.sh
-    - ./gitlab-ssh-install-deploy.sh
+    - chmod +x gitlab-ssh-deploy-with-docker.sh
+    - ./gitlab-ssh-deploy-with-docker.sh

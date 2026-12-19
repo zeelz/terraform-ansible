@@ -74,13 +74,28 @@ branch: dev
 main pipeline file: .gitlab-ci.yml
 local imports: `.gitlab/ci/`
 
-- provision ec2 with terraform
-- build image and push to docker hub
-- ssl pull and run container app
-- ansible deploy app - pm2
+### comment/uncomment to run or not run
 
-- build image and push to docker hub
-- helm deploy container app (eks cluster provisoned by another repo - aws-eks-infra)
+  - local: .gitlab/ci/aws-configure.yml
+
+  #### EC2 provisioning
+  - local: .gitlab/ci/terraform-plan.yml
+  - local: .gitlab/ci/terraform-apply.yml
+
+  ####  Docker build, push & scan 
+  - local: .gitlab/ci/docker-build-push.yml
+  - local: .gitlab/ci/scout-cves.yml # failing job, troubleshoot
+  
+  #### Deploy to EC2 with Docker using SSH
+  - local: .gitlab/ci/ec2-ssh-deploy-with-docker.yml
+
+  #### Deploy to EC2 with PM2 using Ansible
+  - local: .gitlab/ci/ansible.yml
+    Needs docker build & push
+
+  #### Deploy with Helm to EKS
+  - local: .gitlab/ci/eks-helm-deploy.yml
+    Needs docker build & push
 
 ### DOCKER COMPOSE
 ...

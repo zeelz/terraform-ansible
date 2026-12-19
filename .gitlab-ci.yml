@@ -65,7 +65,7 @@ include:
   - local: .gitlab/ci/docker-build-push.yml
   # - local: .gitlab/ci/scout-cves.yml # failing job, troubleshoot
 
-  # - local: .gitlab/ci/deploy-to-ec2.yml
+  # - local: .gitlab/ci/ec2-ssh-deploy-with-docker.yml
   # - local: .gitlab/ci/ansible.yml
 
   - local: .gitlab/ci/eks-helm-deploy.yml
