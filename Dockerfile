@@ -6,7 +6,7 @@ COPY package*.json ./
 
 RUN npm install
 
-COPY db.ts index.ts tsconfig.json ./
+COPY db.ts index.ts version.json tsconfig.json ./
 
 RUN npm run build
 

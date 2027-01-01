@@ -1,8 +1,6 @@
-name: "Setup and Start Wacrm App"
+name: "Ansible: Setup and Start App"
 
 on:
-  # push
-
   workflow_run:
     workflows: ["Build Push nodejs"]
     types: [completed]

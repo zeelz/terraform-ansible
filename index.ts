@@ -69,7 +69,7 @@ app.use(express.json())
       <div class="version-container">
         <p class="version-label">CODE NAME</p>
         <h1>${codename}</h1>
-        <p class="version-label" style="margin-top: 8px;">V.${version}</p>
+        <p class="version-label" style="margin-top: 8px;">BUILD ${version}</p>
       </div>
     </body>
     </html>

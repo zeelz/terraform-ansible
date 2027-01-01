@@ -1,8 +1,6 @@
 name: "Build Push nodejs"
 
 on:
-    push:
-      branches: [dev]
     workflow_run:
       workflows: ["Provision and deploy"]
       types: [completed]
