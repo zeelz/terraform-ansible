@@ -35,7 +35,9 @@ POST /users {name, email}
 
 ## Overview of Terraform, Ansible
 
-This repository contains Terraform Iac script to provision EC2 on AWS using GitHub Action and GitLab CI
+This repository contains Iac for EC2 provisioning with Terraform, Docker build and push, and Ansible deployment using PM2.
+
+Contact pipepline scripts for GitHub Action and GitLab CI
 
 It is connected to two remotes:
 github  zeelz:zeelz/terraform-aws.git
@@ -47,9 +49,7 @@ git commit -am "Update ..." -m "..." && git push -uf origin dev
 git commit -am "Update ..." -m "..." && git push github dev
 
 
---- flesh this out later
-
-GITHUB ACTIONS
+## GITHUB ACTIONS
 
 remote: github
 branch: dev
@@ -58,10 +58,14 @@ branch: dev
 .github/workflows/terraform.yaml has provision and destroy jobs.
 Disable destroy job with `if: false` to run provision job and vice versa.
 
+Terraform & Ansible workflows have been decoupled. Update NEW_TF_EC2_IP secret with IP from tf apply before running ansible workflow.
+Maybe later update the NEW_TF_EC2_IP secret from tf workflow
 
-- build image and push to docker hub
-- ssl pull and run container app
-- ansible deploy app - pm2
+### Docker Build and Push
+.github/workflows/build-push.yaml 
+
+### Ansbile Deploy (PM2)
+.github/workflows/ansible.yaml
 
 
 ## GITLAB-CI
@@ -92,7 +96,11 @@ local imports: `.gitlab/ci/`
     Needs docker build & push
 
 ### DOCKER COMPOSE
-...
+... explain
 
-### APP RUNNER
-...
+
+TODO
+
+#version.json
+- Use free nvidia netron model to generate code name. API in Hopstoch
+- CI pipeline writes build number to version file
