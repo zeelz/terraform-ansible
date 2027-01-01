@@ -1,34 +1,23 @@
 name: "Ansible: Setup and Start App"
 
 on:
-  workflow_run:
-    workflows: ["Build Push nodejs"]
-    types: [completed]
+  push:
+    branches: []
+
+  # workflow_run:
+  #   workflows: ["Build Push nodejs"]
+  #   types: [completed]
 env:
   APP_PORTS: ${{ secrets.APP_PORTS }}
 
 jobs:
-  setup-start-wacrm:
+  setup-start-app:
     runs-on: ubuntu-latest
 
     steps:
     # Check out your repository code
     - name: Checkout code
       uses: actions/checkout@v4
-
-    - name: Download artifact from provsioner workflow
-      uses: actions/download-artifact@v4
-      with:
-        name: ip-file-uploader # now ip-var.txt is availble to use in steps
-        run-id: ${{ github.event.workflow_run.id }}
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Inject values from file into env vars
-      id: injector
-      run: |
-        while IFS= read -r line; do
-          echo "$line" >> "$GITHUB_OUTPUT"
-        done < ${{ github.workspace }}/ip-var.txt
 
     # Setup SSH keys securely for authentication to targeted remote hosts
     - name: Setup SSH Agent
@@ -49,14 +38,14 @@ jobs:
       run: |
         cd ansible
         ansible-playbook -i inventory \
-        --extra-vars "ansible_host=${{ steps.injector.outputs.EC2_IP }}" \
+        --extra-vars "ansible_host=${{ secrets.NEW_TF_EC2_IP }}" \
         --extra-vars "ansible_user=ubuntu" \
         playbook.yml       
 
     - name: Send success Slack notification
       if: steps.ansible_run.outcome == 'success'
       run: |
-        curl -X POST --header "Content-Type: application/json" -d "{\"text\": \"Deployment successful. http://${{ steps.injector.outputs.EC2_IP }}\"}" \
+        curl -X POST --header "Content-Type: application/json" -d "{\"text\": \"Deployment successful. http://${{ secrets.NEW_TF_EC2_IP }}\"}" \
         ${{ vars.SLACK_WEBHOOK_URL }}
              
     - name: Send failure Slack notification

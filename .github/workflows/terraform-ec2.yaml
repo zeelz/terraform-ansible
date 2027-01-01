@@ -22,7 +22,7 @@ defaults:
     working-directory: "terraform"
 jobs:
   provision_resource:
-    if: true
+    if: false
     # github.event.workflow_run.conclusion == 'success' #explain: triggered by another workflow that must have "completed" "success"-fully
     runs-on: ubuntu-latest
 
