@@ -3,7 +3,7 @@
   hosts: webserver
   become: true
   vars:
-    appdir: wacrm
+    appdir: app
 
   tasks:
     - name: update cache
@@ -28,7 +28,7 @@
 
     - name: clone repo
       git:
-        repo: https://github.com/ArnasDon/wacrm.git
+        repo: https://github.com/zeelz/terraform-ansible.git
         dest: "{{ appdir }}"
 
     # - name: copy env
@@ -38,14 +38,19 @@
 
     - name: npm install
       community.general.npm:
-        path: /home/ubuntu/wacrm #install pkgs from package.json
+        path: /home/ubuntu/app #install pkgs from package.json
 
     - name: install pm2
       community.general.npm:
         name: pm2
         global: true
 
-    - name: npm run dev
+    - name: npm run build
       shell:
-        cmd: pm2 start npm --name wacrm-app -- run dev
+        cmd: npm run build
         chdir: "{{ appdir }}"
+
+    - name: npm run start
+      shell:
+        cmd: pm2 start npm --name express-app -- run start
+        chdir: "{{ appdir }}/build"

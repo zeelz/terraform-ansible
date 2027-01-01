@@ -2,7 +2,7 @@ name: "Ansible: Setup and Start App"
 
 on:
   push:
-    branches: []
+    branches: [dev]
 
   # workflow_run:
   #   workflows: ["Build Push nodejs"]
