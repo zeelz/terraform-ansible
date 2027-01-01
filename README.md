@@ -63,8 +63,6 @@ Disable destroy job with `if: false` to run provision job and vice versa.
 - ssl pull and run container app
 - ansible deploy app - pm2
 
-- build image and push to docker hub
-- helm deploy container app (eks cluster provisoned by another repo - aws-eks-infra)
 
 ## GITLAB-CI
 
