@@ -1,4 +1,5 @@
 .env
+.env.local
 .DS_Store*
 build/
 node_modules/
@@ -6,3 +7,6 @@ cert/
 
 ansible/inventory.ini
 terraform/cloud-config.yml
+
+# temporarily ignore
+__playbook.yml

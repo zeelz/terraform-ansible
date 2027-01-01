@@ -93,19 +93,8 @@ local imports: `.gitlab/ci/`
   - local: .gitlab/ci/ansible.yml
     Needs docker build & push
 
-  #### Deploy with Helm to EKS
-  - local: .gitlab/ci/eks-helm-deploy.yml
-    Needs docker build & push
-
 ### DOCKER COMPOSE
 ...
 
 ### APP RUNNER
 ...
-
-### HELM
-
-`eks-helm-deploy.yml`
-Deploys express app to a provisioned EKS cluster
-Express app image repo: 
-Helm assets: `/helm/express-containerized/`

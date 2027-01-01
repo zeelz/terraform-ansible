@@ -68,7 +68,6 @@ include:
   # - local: .gitlab/ci/ec2-ssh-deploy-with-docker.yml
   # - local: .gitlab/ci/ansible.yml
 
-  - local: .gitlab/ci/eks-helm-deploy.yml
 
   # - component: gitlab.com/docker-scout/ci/cves@main
   #   inputs:

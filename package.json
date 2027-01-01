@@ -9,6 +9,8 @@
   "scripts": {
     "build": "tsc",
     "start": "node build/index.js",
+    "dev-build": "tsc --watch",
+    "dev-start": "nodemon build/index.js",
     "install-build": "npm install && npm run build"
   },
   "dependencies": {

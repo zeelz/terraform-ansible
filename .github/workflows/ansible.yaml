@@ -4,7 +4,7 @@ on:
   # push
 
   workflow_run:
-    workflows: ["Provision and deploy__DISABLED"]
+    workflows: ["Provision and deploy"]
     types: [completed]
 env:
   APP_PORTS: ${{ secrets.APP_PORTS }}
